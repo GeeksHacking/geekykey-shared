@@ -1,0 +1,35 @@
+{
+  "name": "@geekshacking/handoff",
+  "version": "0.1.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GeeksHacking/geekykey-shared.git",
+    "directory": "handoff"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./json-schema/*.json": "./json-schema/*.json"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "json-schema": "node scripts/json-schema.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "oxfmt": "0.73.0",
+    "oxlint": "1.87.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
+  }
+}
