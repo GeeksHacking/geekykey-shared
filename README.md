@@ -32,3 +32,7 @@ bootstrap pin and regenerate the consumer lockfile if dependencies changed.
 Run a frozen install, tests and builds. Commit the gitlink and related files
 together. Each event can upgrade separately. To roll back, revert that commit,
 update submodules and repeat the frozen install.
+
+## Licence
+
+Both packages and this repository use the [Apache License 2.0](LICENSE).
