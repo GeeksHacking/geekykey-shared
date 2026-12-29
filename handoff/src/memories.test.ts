@@ -167,3 +167,16 @@ test("the default hand-off drops evidence and opted-in batches can mix verified 
     assert(!memoryGrantRequest.safeParse({ ...activate, evidence_ref }).success);
   }
 });
+
+test("legacy and opt-in hand-offs accept the same batch sizes", () => {
+  for (const size of [0, 1, 500, 501]) {
+    const taps = Array.from({ length: size }, (_, i) => ({
+      client_tap_id: String(i),
+      user_id: "user",
+      tapped_at: null,
+    }));
+    for (const schema of [tapsRequest, memoryTapsRequest]) {
+      assert.equal(schema.safeParse({ station_id: "s", taps }).success, size >= 1 && size <= 500);
+    }
+  }
+});
