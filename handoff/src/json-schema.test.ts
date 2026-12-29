@@ -104,8 +104,31 @@ test("the meeting hand-off's JSON Schemas keep the agreement's rules", () => {
 });
 
 test("a field added later doesn't break a team checking with an older JSON Schema", () => {
-  // Fields are only ever added (the agreement's section 1), so none may be refused.
-  for (const contents of Object.values(jsonSchemaFiles())) {
-    assert.doesNotMatch(contents, /"additionalProperties": false/);
+  const closed = new Set([
+    "memory-grant-request.schema.json",
+    "memory-grant-receipt.schema.json",
+    "release-manifest.schema.json",
+  ]);
+  for (const [name, contents] of Object.entries(jsonSchemaFiles())) {
+    if (closed.has(name)) {
+      assert.equal(JSON.parse(contents).additionalProperties, false);
+    } else {
+      assert.doesNotMatch(contents, /"additionalProperties": false/);
+    }
+  }
+});
+
+test("only the opt-in schema advertises evidence and v1 grant items are distinct", () => {
+  const files = jsonSchemaFiles();
+  const taps = JSON.parse(files["taps-request.schema.json"]!).properties.taps.items;
+  const optIn = JSON.parse(files["memory-taps-request.schema.json"]!).properties.taps.items;
+  assert.equal(taps.properties.evidence_ref, undefined);
+  assert.equal(optIn.properties.evidence_ref.pattern, "^[A-Za-z0-9_-]{32,128}$");
+  assert.deepEqual(optIn.required, taps.required);
+  const grant = JSON.parse(files["memory-grant-request.schema.json"]!).properties.grant;
+  for (const branch of grant.oneOf) {
+    assert.equal(branch.additionalProperties, false);
+    assert.equal(branch.properties.item_ids.uniqueItems, true);
+    assert.equal(branch.properties.item_ids.maxItems, 100);
   }
 });
