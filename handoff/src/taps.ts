@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { evidenceRef } from "./memories.ts";
 
 export const eventTokenRef = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 
@@ -131,6 +132,19 @@ export const tapsRequest = z.object({
     .min(1)
     .max(MAX_HANDOFF_TAPS),
 });
+
+/** Only when both peers opt in. Omit evidence for unverified taps. */
+export const memoryTapsRequest = tapsRequest.extend({
+  taps: z
+    .array(
+      tapsRequest.shape.taps.element.extend({
+        evidence_ref: evidenceRef.optional().describe("Verified taps only, when both peers opt in"),
+      }),
+    )
+    .min(1)
+    .max(MAX_HANDOFF_TAPS),
+});
+export type MemoryTapsRequest = z.infer<typeof memoryTapsRequest>;
 
 /** The hand-off's answer: one result per tap, in request order. */
 export const tapsAnswer = z.object({

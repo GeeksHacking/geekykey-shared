@@ -13,3 +13,4 @@ export * from "./heartbeats.ts";
 export * from "./avatar.ts";
 export * from "./meetings.ts";
 export * from "./station-messages.ts";
+export * from "./memories.ts";

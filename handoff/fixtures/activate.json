@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "event_id": "hom2027",
+  "release_id": "workshop-v1",
+  "operation_id": "789cf87f-a32f-43a8-bb60-cb471f37a925",
+  "evidence_ref": "C3l8RBj5kH2nmfKsPh4T8NV9YqJ6UZte",
+  "grant": {
+    "type": "activate",
+    "item_ids": []
+  }
+}

@@ -9,10 +9,27 @@ import {
   wakeRequest,
 } from "./station-messages.ts";
 import { stationsAnswer } from "./stations.ts";
-import { tapsAnswer, tapsRequest } from "./taps.ts";
+import { memoryGrantRequest, memoryGrantReceipt, releaseManifest } from "./memories.ts";
+import { memoryTapsRequest, tapsAnswer, tapsRequest } from "./taps.ts";
 
 /** Each body's schema, by the file its JSON Schema goes in. */
 const SCHEMAS = {
+  "memory-taps-request.schema.json": memoryTapsRequest.meta({
+    title: "Draft hand-off with both peers opted in to memories",
+  }),
+  "memory-grant-request.schema.json": memoryGrantRequest.meta({
+    title: "Draft v1 activation or award: POST /api/v1/memory-grants",
+    description: "All item IDs must resolve in the published release for this event.",
+  }),
+  "memory-grant-receipt.schema.json": memoryGrantReceipt.meta({
+    title: "Draft v1 receipt for POST /api/v1/memory-grants",
+    description: "Echo the event, release and operation IDs from the request.",
+  }),
+  "release-manifest.schema.json": releaseManifest.meta({
+    title: "Draft v1 memory release manifest",
+    description:
+      "Asset IDs and item IDs must each be unique. Each item must reference an asset in this release.",
+  }),
   "station-wakes-request.schema.json": stationWakeRequest.meta({
     title: "A station wake: POST /api/v1/station-wakes on the GeekyKey Service",
   }),
@@ -64,8 +81,7 @@ export function jsonSchemaFiles(): Record<string, string> {
   return Object.fromEntries(
     Object.entries(SCHEMAS).map(([name, schema]) => [
       name,
-      // As sent, which leaves other fields allowed: they're only ever added,
-      // and a team checking with an older file mustn't refuse them.
+      // Input keeps additive hand-offs open and versioned strict objects closed.
       `${JSON.stringify(z.toJSONSchema(schema, { io: "input" }), null, 2)}\n`,
     ]),
   );

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "event_id": "hom2027",
+  "release_id": "workshop-v1",
+  "viewer_version": 1,
+  "assets": [
+    {
+      "asset_id": "arm-model",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "bytes": 1024
+    }
+  ],
+  "items": [
+    {
+      "item_id": "arm",
+      "asset_id": "arm-model"
+    }
+  ]
+}
